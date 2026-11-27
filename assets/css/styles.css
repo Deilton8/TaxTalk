@@ -3,9 +3,7 @@
 
 /* ===== Responsividade reforçada: ecrãs muito grandes, telemóveis em paisagem e toque ===== */
 body{overflow-wrap:break-word}
-@media (min-width:1920px){html{font-size:112.5%}}
-@media (min-width:2560px){html{font-size:150%}}
-@media (min-width:3200px){html{font-size:187.5%}}
+@media (min-width:1440px){html{font-size:16px;font-size:max(16px,min(calc(100vw / 90),calc(100vh / 50)))}}
 @media (max-height:520px) and (orientation:landscape){
 header>.h-24{height:4rem}
 html{scroll-padding-top:4.5rem}
