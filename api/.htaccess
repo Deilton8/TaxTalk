@@ -1,0 +1,18 @@
+# Pasta da API: só o contact.php pode ser executado; nada é guardado em cache.
+Options -Indexes
+Require all denied
+<Files "contact.php">
+  Require all granted
+</Files>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store"
+</IfModule>
+<IfModule mod_php.c>
+  php_flag display_errors off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag display_errors off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag display_errors off
+</IfModule>

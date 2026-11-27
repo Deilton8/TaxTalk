@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "TAX TALK — Conhecimento que impulsiona negócios",
+  "short_name": "TAX TALK",
+  "description": "TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.",
+  "lang": "pt-MZ",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1B2B",
+  "categories": ["business", "education", "finance"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

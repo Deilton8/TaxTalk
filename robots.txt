@@ -1,0 +1,6 @@
+# TAX TALK — https://taxtalkmz.com
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://taxtalkmz.com/sitemap.xml
