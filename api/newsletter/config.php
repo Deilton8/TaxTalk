@@ -40,7 +40,7 @@ return [
     'cron_key'      => '04f0da0004ef75a0e2d9a52cb84f37a4',    // protege o endereço do cron (api/newsletter/cron.php?key=...)
 
     // Se o site estiver atrás de Cloudflare use 'HTTP_CF_CONNECTING_IP' para obter o IP real do visitante.
-    'trusted_ip_header' => '',
+    'trusted_ip_header' => '31.97.198.100',
 
     'mail' => [
         'transport'  => 'mail',                        // 'mail' (função mail() do alojamento) ou 'smtp'
