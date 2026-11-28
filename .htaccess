@@ -102,7 +102,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ---------- Ficheiros que nunca devem ser servidos ----------
-<FilesMatch "(~|\.(bak|old|orig|sql|log|ini|sh|inc|md|yml|yaml|lock|dist|swp))$">
+<FilesMatch "(~|\.(bak|old|orig|sql|sqlite|sqlite3|db|log|ini|sh|inc|md|yml|yaml|lock|dist|swp))$">
   Require all denied
 </FilesMatch>
 

@@ -163,6 +163,7 @@ Cinco páginas novas, no mesmo design e com o mesmo cabeçalho, menu e rodapé d
 | `/1-edicao/` | Fotografia de grupo e 10 vídeos da 1.ª edição |
 | `/2-edicao/` | 36 fotografias e 11 vídeos da 2.ª edição (os 2 vídeos novos + os 9 já existentes) |
 | `/contacto/` | Formulário completo (usa o mesmo `api/contact.php` e a mesma configuração de e-mail) |
+| `/painel/` | **Painel administrativo da newsletter** (privado; veja a secção 10) |
 
 **Ficheiros novos:** `assets/css/pages.css`, `assets/js/pages.js` e `assets/media/` (`idealizadora/`, `edicao-1/`, `edicao-2/`).
 As fotografias estão em WebP (miniatura + versão `lg/` para o ecrã inteiro) e os vídeos em MP4 H.264 (540×960, `faststart`), com um *poster* WebP cada.
@@ -172,3 +173,151 @@ Os vídeos só são descarregados quando alguém clica neles, por isso não pesa
 **Legendas:** os vídeos das edições e da idealizadora têm legendas genéricas («Momento 01», «Vídeo 01»). Edite o atributo `data-cap` e o texto do `<span>` para as personalizar.
 **Cache:** `pages.css` e `pages.js` são carregados com `?v=6` e `?v=5`. Se os editar, aumente esse número nas 5 páginas (o `main.js` leva `?v=`4dad9c28 em todas as páginas) para os visitantes receberem a versão nova.
 **Segurança:** a CSP do site não permite estilos nem scripts inline. As páginas novas respeitam essa regra (todo o CSS em `pages.css` e todo o JS em `pages.js`).
+
+---
+
+## 10. Newsletter — subscrição, envio e painel administrativo (v3, MySQL/MariaDB)
+
+Sistema próprio, em **PHP 7.2+ com MySQL/MariaDB** (sem Composer, sem bibliotecas, sem serviços pagos). Inclui:
+
+- **Secção «Newsletter»** no site (página inicial e páginas internas) com formulário acessível, validação e protecção anti-spam.
+- **Dupla confirmação (double opt-in)**: o visitante recebe um e-mail e só fica activo depois de clicar em «Confirmar subscrição».
+- **Cancelar subscrição** em cada e-mail (ligação + cabeçalho *List-Unsubscribe* de um clique, exigido pelo Gmail/Yahoo).
+- **Painel** em **`https://taxtalkmz.com/painel/`**: indicadores, gráfico de crescimento, subscritores (pesquisa, filtros, edição, acções em massa, importar/exportar CSV), campanhas com editor visual, pré-visualização, e-mail de teste, agendamento, envio em lotes com barra de progresso, pausa/retoma, reenvio de falhas e relatório (enviados, aberturas, cliques, ligações mais clicadas).
+- **Segmentação** por perfil, personalização `{{nome}}`, `{{saudacao}}`, `{{email}}`.
+
+### Endereços
+
+| Para quê | Endereço |
+|---|---|
+| **Painel administrativo** | `https://taxtalkmz.com/painel/` |
+| Primeira instalação / repor acesso | `https://taxtalkmz.com/painel/setup.php` |
+| Cron (envio em segundo plano) | `https://taxtalkmz.com/api/newsletter/cron.php?key=CHAVE_DO_CRON` |
+| Formulário do site → API | `https://taxtalkmz.com/api/newsletter/subscribe.php` |
+
+### Ficheiros
+
+```
+api/newsletter/
+  subscribe.php  confirm.php  unsubscribe.php   ← endereços públicos (formulário, confirmar, cancelar)
+  open.php  click.php                            ← rastreio de aberturas e cliques (assinado)
+  cron.php                                       ← processa a fila / campanhas agendadas
+  config.php                                     ← CONFIGURAÇÃO (base de dados, e-mail, chaves)
+  lib/        núcleo do sistema (bloqueado ao público)
+  storage/    registo de erros newsletter.log (bloqueado ao público)
+painel/                                          ← painel administrativo
+assets/css/newsletter.css  assets/js/newsletter.js   ← estilo e comportamento da secção do site
+```
+
+As tabelas são criadas **automaticamente** no primeiro acesso (prefixo `nl_`: `nl_subscribers`, `nl_campaigns`, `nl_deliveries`, `nl_clicks`, `nl_admins`, `nl_settings`, `nl_throttle`), por isso pode partilhar a base de dados com outras aplicações.
+
+---
+
+### Instalação no Hostinger — passo a passo
+
+**Antes de começar** tenha à mão: acesso ao hPanel, o domínio já a apontar para o Hostinger e este pacote (`TaxTalk.zip`).
+
+**Passo 1 — Versão do PHP e extensões**
+hPanel → *Websites* → *Gerir* (o seu domínio) → *Avançado* → **Configuração do PHP**. Escolha **PHP 8.1 ou superior** (8.2/8.3 recomendado). No separador *Extensões* confirme que estão activas: `pdo_mysql`, `mbstring` e `dom` (normalmente já vêm activas). Guarde.
+
+**Passo 2 — HTTPS**
+hPanel → *Segurança* → **SSL**: confirme que o certificado do domínio está activo e ligue «Forçar HTTPS». O painel exige HTTPS para proteger a sessão.
+
+**Passo 3 — Criar a base de dados MySQL**
+hPanel → *Bases de dados* → **Gestão**. Em «Criar nova base de dados MySQL e utilizador de base de dados» escolha um nome (ex.: `newsletter`), um utilizador e uma palavra-passe forte → *Criar*. O Hostinger acrescenta um prefixo (ex.: `u123456789_newsletter`). **Anote** os 4 dados: *nome da base*, *utilizador*, *palavra-passe* e *servidor* (normalmente `localhost`).
+
+**Passo 4 — Criar a caixa de e-mail do remetente**
+hPanel → *E-mails* → *Contas de e-mail* → criar `newsletter@taxtalkmz.com` (ou use outra, como `contacto@taxtalkmz.com`). Anote a palavra-passe. Esta caixa será usada para enviar via SMTP (melhor entrega do que a função `mail()`).
+
+**Passo 5 — Enviar os ficheiros**
+1. Descompacte o `TaxTalk.zip` no seu computador: obtém uma pasta `TaxTalk`.
+2. hPanel → *Ficheiros* → **Gestor de ficheiros** → abra a pasta **`public_html`**.
+3. Envie para dentro de `public_html` **o conteúdo** da pasta `TaxTalk` (não a pasta em si): `index.html`, `assets/`, `api/`, `painel/`, `contacto/`, `.htaccess`, etc. (Dica: envie o zip, use «Extrair» e mova o conteúdo da pasta `TaxTalk` para `public_html`. Alternativa: FTP com FileZilla, dados em *Ficheiros → Contas FTP*.)
+4. Nas definições do Gestor de ficheiros active **«Mostrar ficheiros ocultos»** e confirme que existem `public_html/.htaccess`, `public_html/api/newsletter/.htaccess` e `public_html/painel/.htaccess`.
+5. No fim deve ver `public_html/index.html`, `public_html/api/newsletter/config.php` e `public_html/painel/index.php`.
+
+**Passo 6 — Configurar `api/newsletter/config.php`**
+No Gestor de ficheiros: botão direito em `public_html/api/newsletter/config.php` → **Editar**. Preencha:
+
+```php
+'site_url' => 'https://taxtalkmz.com',
+
+'db' => [
+    'host' => 'localhost',               // o "servidor" do Passo 3
+    'port' => 3306,
+    'name' => 'u123456789_newsletter',   // nome da base
+    'user' => 'u123456789_newsletter',   // utilizador
+    'pass' => 'A_SUA_PALAVRA_PASSE',
+],
+
+'mail' => [
+    'transport'  => 'smtp',
+    'from_email' => 'newsletter@taxtalkmz.com',   // a caixa do Passo 4
+    'from_name'  => 'TAX TALK',
+    'reply_to'   => 'contacto@taxtalkmz.com',
+    'smtp' => [
+        'host'   => 'smtp.hostinger.com',
+        'port'   => 465,
+        'secure' => 'ssl',
+        'user'   => 'newsletter@taxtalkmz.com',   // o endereço completo
+        'pass'   => 'PALAVRA_PASSE_DA_CAIXA',
+    ],
+],
+```
+
+(Confirme o servidor SMTP e a porta na página da caixa de e-mail no hPanel; se usar `mail()` em vez de SMTP, ponha `'transport' => 'mail'`.) **Copie o valor de `setup_key`** — vai precisar dele no passo seguinte. Guarde o ficheiro.
+
+**Passo 7 — Criar o administrador e entrar no painel**
+Abra **`https://taxtalkmz.com/painel/`**: como ainda não há administradores, é levado a `https://taxtalkmz.com/painel/setup.php`. Introduza a *chave de instalação* (`setup_key`), o seu nome, e-mail e uma palavra-passe (mín. 10 caracteres, letras e números) → *Criar administrador*. Depois entre em `https://taxtalkmz.com/painel/`.
+Se aparecer «Erro de instalação…», a mensagem diz o que falta (extensão PHP, dados da base de dados, etc.).
+
+**Passo 8 — Definições no painel**
+*Definições*: confirme nome e e-mail do remetente, o texto do rodapé e o **limite de envios por hora**. O limite exacto depende do seu plano Hostinger — confirme na documentação/suporte e comece com um valor prudente (ex.: 100). O sistema pára sozinho ao atingir o limite.
+
+**Passo 9 — Testar tudo (obrigatório antes de divulgar)**
+1. *Campanhas → Nova campanha*, escreva um texto e clique em **Enviar teste** para o seu e-mail.
+2. No site, na secção Newsletter, subscreva-se com outro e-mail → deve chegar o e-mail «Confirme a sua subscrição» → clique no botão → página «Subscrição confirmada».
+3. No painel, em *Subscritores*, o endereço aparece como *Activo*.
+4. Envie uma campanha pequena para si e verifique o rodapé «Cancelar subscrição».
+5. Se algo falhar, veja `public_html/api/newsletter/storage/newsletter.log`.
+
+**Passo 10 — Cron (envio em segundo plano e campanhas agendadas)**
+hPanel → *Avançado* → **Tarefas Cron** → criar tarefa personalizada **a cada 5 minutos** com o comando (a chave está em *Painel → Definições*):
+
+```
+curl -s "https://taxtalkmz.com/api/newsletter/cron.php?key=CHAVE_DO_CRON" > /dev/null 2>&1
+```
+
+Sem cron o sistema funciona na mesma, mas o envio só avança enquanto a página do relatório estiver aberta e as campanhas agendadas não arrancam sozinhas.
+
+**Passo 11 — Autenticação do domínio (para não cair em spam)**
+Com e-mail e DNS no Hostinger, os registos **SPF** e **DKIM** costumam estar configurados automaticamente; confirme em hPanel → *E-mails* e em *Domínios → DNS / Zona DNS*. Recomenda-se acrescentar também **DMARC** (registo TXT em `_dmarc`): `v=DMARC1; p=none; rua=mailto:contacto@taxtalkmz.com`. Teste a entrega enviando uma campanha de teste para uma conta Gmail e Outlook.
+
+**Passo 12 — Cópias de segurança**
+Exporte a base de dados regularmente (hPanel → *Bases de dados* → phpMyAdmin → Exportar) e guarde uma cópia de `config.php`. O painel também exporta os subscritores em CSV (*Importar / Exportar*).
+
+---
+
+### Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| «Erro de instalação: … ligar à base de dados» | Reveja `db` no `config.php` (nome/utilizador com o prefixo `u123…_`, palavra-passe, servidor `localhost`). |
+| «Extensão pdo_mysql não está activa» | Passo 1: active `pdo_mysql`. |
+| Página em branco / erro 500 | Confirme PHP 8.1+ e veja `api/newsletter/storage/newsletter.log`. |
+| E-mails não chegam / vão para spam | Passo 11 (SPF, DKIM, DMARC); use SMTP com a caixa do domínio; envie primeiro para poucos destinatários. |
+| «Autenticação SMTP recusada» | Utilizador = endereço completo; confirme a palavra-passe da caixa, servidor e porta. |
+| Esqueci-me da palavra-passe | `https://taxtalkmz.com/painel/setup.php` com a `setup_key` e o seu e-mail. |
+| Envio pára com «limite por hora» | É normal: continua com o cron ou clicando em «Continuar envio» mais tarde. |
+
+### Segurança incluída
+
+Palavras-passe com *hash*, sessão `HttpOnly`/`SameSite=Strict`/`Secure`, tokens CSRF em todos os formulários, limite de tentativas de início de sessão, consultas SQL parametrizadas, HTML dos e-mails limpo no servidor, ligações de rastreio **assinadas**, anti-spam do formulário, IP guardado apenas como resumo irreversível, painel `noindex` com política de segurança própria (CSP). O `config.php` (que contém a palavra-passe da base de dados) é bloqueado a acessos web pelo `.htaccess` da pasta. **Não partilhe o `config.php`** e, se partilhou o pacote com alguém, gere novas chaves (`secret`, `setup_key`, `cron_key`) antes de publicar.
+
+### Privacidade e conformidade
+
+A política de privacidade foi actualizada (recolha para a newsletter, dupla confirmação, estatísticas, cancelamento). A importação por CSV exige confirmar autorização das pessoas; quem cancela nunca é reactivado por importação. Para eliminar os dados de alguém: painel → Subscritores → Editar → *Eliminar definitivamente*.
+
+### Nota de transparência
+
+Este módulo foi escrito e revisto sem acesso a um servidor PHP/MySQL durante o desenvolvimento (a parte do site — formulário, estilos e JavaScript — foi testada no navegador; o PHP passou verificação estática de sintaxe e coerência, e as consultas SQL foram revistas para MySQL/MariaDB). **Faça os testes do Passo 9 antes de anunciar a newsletter.**

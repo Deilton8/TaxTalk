@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /painel/
 
 Sitemap: https://taxtalkmz.com/sitemap.xml

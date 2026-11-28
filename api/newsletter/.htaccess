@@ -1,0 +1,22 @@
+# Newsletter — só os ficheiros públicos podem ser executados; lib/, storage/ e config.php ficam bloqueados.
+Options -Indexes
+Require all denied
+<FilesMatch "^(subscribe|confirm|unsubscribe|open|click|cron)\.php$">
+  Require all granted
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store"
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_php.c>
+  php_flag display_errors off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag display_errors off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag display_errors off
+</IfModule>

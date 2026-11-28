@@ -1,0 +1,27 @@
+# Painel da newsletter — área privada (sessão + palavra-passe). Nunca indexar, nunca guardar em cache.
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^_.*\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.php$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-store, private"
+  </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  # O painel precisa de estilos em linha (pré-visualização do e-mail); scripts continuam só do próprio site.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; form-action 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+</IfModule>
+<IfModule mod_php.c>
+  php_flag display_errors off
+  php_value upload_max_filesize 4M
+  php_value post_max_size 6M
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag display_errors off
+</IfModule>

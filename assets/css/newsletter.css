@@ -1,0 +1,83 @@
+/* TAX TALK — Newsletter: secção de subscrição (todas as páginas) e páginas de confirmação / cancelamento.
+   Autónomo: define os seus próprios tokens (não depende de pages.css). Tema claro. Compatível com a CSP do site. */
+.nl,.nlp{--nl-navy:#0b1b2b;--nl-navy2:#12283e;--nl-gold:#c99550;--nl-goldtx:#8a5e1f;--nl-line:#e2e8f0;--nl-mut:#475569;--nl-bg:#f4f5f7}
+.nl-sec{scroll-margin-top:6.5rem}
+.nl,.nl *,.nl *::before,.nl *::after{box-sizing:border-box}
+.nl{display:grid;gap:2.25rem;grid-template-columns:minmax(0,1fr);align-items:center;font-family:Montserrat,ui-sans-serif,system-ui,sans-serif}
+@media(min-width:1024px){.nl{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4.5rem}}
+.nl .ic{width:1.15rem;height:1.15rem;flex:none}
+
+/* texto */
+.nl-eyebrow{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .95rem;border:1px solid var(--nl-line);border-radius:999px;background:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--nl-navy)}
+.nl-eyebrow .ic{color:var(--nl-gold)}
+.nl-title{margin:1.1rem 0 0;font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.12;letter-spacing:-.015em;color:var(--nl-navy)}
+.nl-title span{color:var(--nl-gold)}
+.nl-title .nl-nb{color:inherit;white-space:nowrap}
+.nl-lead{max-width:36rem;margin:1rem 0 0;color:var(--nl-mut);line-height:1.8}
+.nl-points{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.8rem}
+.nl-points li{display:flex;gap:.7rem;align-items:flex-start;color:var(--nl-navy);font-size:.92rem;font-weight:600;line-height:1.55}
+.nl-points .ic{margin-top:.15rem;color:var(--nl-gold)}
+
+/* cartão do formulário */
+.nl-form{position:relative;padding:1.75rem;border:1px solid var(--nl-line);border-left:6px solid var(--nl-gold);border-radius:1.75rem;background:#fff;box-shadow:0 30px 60px -44px rgba(11,27,43,.5)}
+@media(min-width:640px){.nl-form{padding:2.25rem 2.5rem}}
+.nl-form h3{margin:0 0 .35rem;font-size:1.15rem;font-weight:800;color:var(--nl-navy)}
+.nl-sub{margin:0 0 1.3rem;font-size:.85rem;color:var(--nl-mut);line-height:1.6}
+.nl-row{display:grid;gap:0 1rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.nl-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nl-field{display:grid;gap:.4rem;margin-bottom:1.05rem;min-width:0}
+.nl-field label{font-size:.8rem;font-weight:700;color:var(--nl-navy)}
+.nl-field label small{font-weight:500;color:var(--nl-mut)}
+.nl-in{width:100%;min-height:3rem;padding:.8rem 1rem;border:1px solid #cbd5e1;border-radius:.9rem;background:#fff;font:500 1rem Montserrat,ui-sans-serif,system-ui,sans-serif;color:var(--nl-navy);transition:border-color .2s,box-shadow .2s}
+.nl-in::placeholder{color:#64748b;opacity:1}
+.nl-in:focus{outline:2px solid var(--nl-navy);outline-offset:2px;border-color:var(--nl-navy)}
+.nl-in[aria-invalid="true"]{border-color:#b91c1c}
+select.nl-in{appearance:none;-webkit-appearance:none;padding-right:2.75rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1b2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center/1.1rem}
+.nl-err{margin:0;font-size:.78rem;font-weight:600;color:#b91c1c}
+.nl-err:empty{display:none}
+.nl-check{display:flex;gap:.75rem;align-items:flex-start;margin:.2rem 0 .4rem;font-size:.82rem;line-height:1.6;color:var(--nl-mut);cursor:pointer}
+.nl-check input{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--nl-navy)}
+.nl-check a{font-weight:700;color:var(--nl-goldtx);text-decoration:underline}
+.nl-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.nl-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:1.1rem;padding:.95rem 1.5rem;border:1px solid var(--nl-navy);border-radius:999px;background:var(--nl-navy);color:#fff;font:700 .9rem Montserrat,ui-sans-serif,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:background .3s,box-shadow .3s}
+.nl-btn .ic{color:var(--nl-gold)}
+.nl-btn:hover{background:var(--nl-navy2);box-shadow:0 14px 26px -14px rgba(11,27,43,.6)}
+.nl-btn[disabled]{opacity:.65;cursor:progress}
+.nl-btn--ghost{background:#fff;color:var(--nl-navy);border-color:#cbd5e1}
+.nl-btn--ghost:hover{background:#fff;border-color:var(--nl-gold)}
+.nl-btn:focus-visible,.nl-form a:focus-visible,.nl-check input:focus-visible{outline:3px solid var(--nl-gold);outline-offset:3px}
+.nl-status{margin:1rem 0 0;padding:.8rem 1rem;border-radius:.9rem;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.82rem;line-height:1.55}
+.nl-status:empty{display:none}
+.nl-fine{margin:1rem 0 0;font-size:.74rem;color:var(--nl-mut);line-height:1.6}
+
+/* sucesso */
+.nl-ok{display:none;text-align:center;padding:.6rem 0}
+.nl-form.is-ok .nl-body{display:none}
+.nl-form.is-ok .nl-ok{display:block}
+.nl-ok-ico{display:inline-grid;place-items:center;width:3.6rem;height:3.6rem;margin-bottom:1rem;border-radius:50%;background:#dcfce7;color:#15803d}
+.nl-ok-ico .ic{width:1.8rem;height:1.8rem}
+.nl-ok h3{font-size:1.3rem}
+.nl-ok p{margin:.5rem 0 1.2rem;color:var(--nl-mut);line-height:1.7;font-size:.92rem}
+.nl-ok strong{color:var(--nl-navy);overflow-wrap:anywhere}
+.nl-ok .nl-btn{width:auto}
+
+/* ===== Páginas públicas de confirmação / cancelamento ===== */
+.nlp *,.nlp *::before,.nlp *::after{box-sizing:border-box}
+.nlp-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:radial-gradient(circle at 15% 0,rgba(201,149,80,.18),transparent 45%),#f4f5f7;font-family:Montserrat,ui-sans-serif,system-ui,sans-serif;color:#1e293b}
+.nlp{width:100%;max-width:30rem;display:grid;gap:1.4rem;justify-items:center;text-align:center}
+.nlp-brand{font:700 2rem Georgia,"Times New Roman",serif;color:#0b1b2b;text-decoration:none;letter-spacing:.3px}
+.nlp-brand b{color:#c99550}
+.nlp-card{width:100%;padding:2.2rem 1.6rem;background:#fff;border:1px solid #e2e8f0;border-top:5px solid #c99550;border-radius:1.5rem;box-shadow:0 30px 60px -44px rgba(11,27,43,.55)}
+.nlp-card h1{margin:0 0 .6rem;font-size:1.4rem;font-weight:800;color:#0b1b2b;line-height:1.25}
+.nlp-card p{margin:0 0 1.4rem;color:#475569;line-height:1.75;font-size:.95rem}
+.nlp-ico{display:inline-grid;place-items:center;width:3.6rem;height:3.6rem;margin-bottom:1rem;border-radius:50%}
+.nlp-ico svg{width:1.8rem;height:1.8rem}
+.nlp-ok .nlp-ico{background:#dcfce7;color:#15803d}
+.nlp-info .nlp-ico{background:#e0f2fe;color:#075985}
+.nlp-err .nlp-ico{background:#fee2e2;color:#b91c1c}
+.nlp-form{margin:0 0 .8rem}
+.nlp-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:.9rem 1.5rem;border:1px solid #0b1b2b;border-radius:999px;background:#0b1b2b;color:#fff;font:700 .88rem Montserrat,ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.nlp-btn:hover{background:#12283e}
+.nlp-btn--ghost{background:#fff;color:#0b1b2b;border-color:#cbd5e1}
+.nlp-btn--ghost:hover{background:#fff;border-color:#c99550}
+.nlp-btn:focus-visible{outline:3px solid #c99550;outline-offset:3px}

@@ -49,6 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="assets/css/styles.css?v=3ee066b7">
+<link rel="stylesheet" href="assets/css/newsletter.css?v=1">
     <link id="gf" rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" media="print">
     <noscript>
@@ -56,6 +57,7 @@
             href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap">
     </noscript>
     <script src="assets/js/main.js?v=4dad9c28" defer></script>
+<script src="assets/js/newsletter.js?v=1" defer></script>
     <script
         type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://taxtalkmz.com/#organizacao","name":"TAX TALK","alternateName":"TAXTALK","url":"https://taxtalkmz.com/","logo":{"@type":"ImageObject","url":"https://taxtalkmz.com/assets/icons/icon-512.png","width":512,"height":512},"image":"https://taxtalkmz.com/assets/images/og-image.jpg","slogan":"Conhecimento que impulsiona negócios","description":"TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.","email":"contacto@taxtalkmz.com","founder":{"@id":"https://taxtalkmz.com/#neima-mondlane"},"address":{"@type":"PostalAddress","addressLocality":"Maputo","addressCountry":"MZ"},"areaServed":{"@type":"Country","name":"Moçambique"},"knowsAbout":["Fiscalidade","Governação corporativa","Compliance","Direito dos negócios","Gestão empresarial","Segurança jurídica"],"contactPoint":{"@type":"ContactPoint","contactType":"informações e parcerias","email":"contacto@taxtalkmz.com","availableLanguage":["pt"],"areaServed":"MZ"}},{"@type":"Person","@id":"https://taxtalkmz.com/#neima-mondlane","name":"Neima Carmen Bearina Mondlane","jobTitle":"Idealizadora do TAX TALK","image":"https://taxtalkmz.com/assets/media/idealizadora/lg/n01.webp","worksFor":{"@id":"https://taxtalkmz.com/#organizacao"}},{"@type":"WebSite","@id":"https://taxtalkmz.com/#website","url":"https://taxtalkmz.com/","name":"TAX TALK","description":"TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.","inLanguage":"pt-MZ","publisher":{"@id":"https://taxtalkmz.com/#organizacao"}},{"@type":"WebPage","@id":"https://taxtalkmz.com/#pagina","url":"https://taxtalkmz.com/","name":"TAX TALK | Fiscalidade e Governação Corporativa em Moçambique","description":"TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.","inLanguage":"pt-MZ","isPartOf":{"@id":"https://taxtalkmz.com/#website"},"about":{"@id":"https://taxtalkmz.com/#organizacao"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://taxtalkmz.com/assets/images/og-image.jpg","width":1200,"height":630},"dateModified":"2026-11-21"}]}</script>
 </head>
@@ -1106,6 +1108,36 @@
                 </div>
             </div>
         </section>
+        <section id="newsletter" class="nl-sec py-20 lg:py-24 bg-white border-y border-slate-200/80" aria-labelledby="nl-title"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="nl">
+<div class="nl-intro">
+<span class="nl-eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>Newsletter</span>
+<h2 id="nl-title" class="nl-title">Receba o <span>TAX TALK</span> no seu <span class="nl-nb">e-mail</span></h2>
+<p class="nl-lead">Conhecimento técnico sobre fiscalidade, governação corporativa e compliance, novidades das edições, workshops e podcast, directamente na sua caixa de correio.</p>
+<ul class="nl-points">
+<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg>Convites e novidades das próximas edições</li>
+<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg>Conteúdos e análises para decisões empresariais informadas</li>
+<li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg>Sem spam: pode cancelar a subscrição quando quiser</li>
+</ul>
+</div>
+<form id="nl-form" class="nl-form" method="post" action="api/newsletter/subscribe.php" data-endpoint="api/newsletter/subscribe.php" novalidate aria-labelledby="nl-form-t">
+<div class="nl-body">
+<h3 id="nl-form-t">Subscreva a newsletter</h3>
+<p class="nl-sub">Enviamos um e-mail para confirmar o seu endereço.</p>
+<p class="nl-hp" aria-hidden="true"><label>Não preencha este campo<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<div class="nl-row">
+<div class="nl-field"><label for="nl-nome">Nome <small>(opcional)</small></label><input class="nl-in" id="nl-nome" name="nome" type="text" autocomplete="name" maxlength="120"></div>
+<div class="nl-field"><label for="nl-email">E-mail</label><input class="nl-in" id="nl-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="nl-e-email"><p class="nl-err" id="nl-e-email" data-err="email"></p></div>
+</div>
+<div class="nl-field"><label for="nl-perfil">Perfil / área <small>(opcional)</small></label><select class="nl-in" id="nl-perfil" name="perfil"><option value="">Seleccione</option><option value="Empresário / Gestor">Empresário / Gestor</option><option value="Fiscalidade / Contabilidade">Fiscalidade / Contabilidade</option><option value="Direito / Compliance">Direito / Compliance</option><option value="Instituição Pública / Academia">Instituição Pública / Academia</option><option value="Parceiro Institucional">Parceiro Institucional</option><option value="Outro">Outro</option></select></div>
+<label class="nl-check"><input type="checkbox" name="consent" id="nl-consent" value="1" aria-describedby="nl-e-consent"><span>Aceito receber a newsletter do TAX TALK e o tratamento dos meus dados para esse fim. Saiba mais na <a href="politica-de-privacidade/">Política de Privacidade</a>.</span></label>
+<p class="nl-err" id="nl-e-consent" data-err="consent"></p>
+<button class="nl-btn" type="submit"><span class="nl-lb">Subscrever</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-send"></use></svg></button>
+<p class="nl-status" role="status" aria-live="polite"></p>
+<noscript><p class="nl-fine">Sem JavaScript o formulário também funciona: será enviado e levado a uma página de confirmação.</p></noscript>
+</div>
+<div class="nl-ok" role="status"><span class="nl-ok-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg></span><h3>Verifique o seu e-mail</h3><p>Enviámos uma mensagem de confirmação para <strong data-nl-email></strong>. Clique na ligação para activar a subscrição. Se não a encontrar, veja a pasta de spam.</p><button type="button" class="nl-btn nl-btn--ghost" data-nl-again>Subscrever outro e-mail</button></div>
+</form>
+</div></div></section>
         <section id="contacto" class="py-16 lg:py-20 bg-taxBg" aria-labelledby="contacto-title">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div
@@ -1119,13 +1151,13 @@
                             actualizações sobre conferências, novos episódios do podcast, workshops executivos ou para
                             propor parcerias institucionais.</p>
                         <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <button type="button" data-contact="Inscrição / Próximas Edições" data-magnetic
+                            <a href="#newsletter" data-magnetic
                                 class="w-full sm:w-auto bg-taxGold hover:bg-taxGoldHover text-taxNavy font-bold px-8 py-4 rounded-full text-sm transition shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
                                 <span>Inscrever-se / Receber Novidades</span><svg class="ic font-bold"
                                     aria-hidden="true" focusable="false">
                                     <use href="#i-send"></use>
                                 </svg>
-                            </button>
+                            </a>
                             <button type="button" data-contact="Proposta de Parceria Institucional" data-magnetic
                                 class="w-full sm:w-auto bg-taxNavyLight border border-taxGold/40 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-full text-sm transition">Parcerias
                                 Institucionais</button>
