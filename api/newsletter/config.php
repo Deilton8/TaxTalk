@@ -24,11 +24,11 @@ return [
     // Base de dados MySQL / MariaDB (Hostinger: hPanel → Bases de dados → Gestão). Crie a base e o utilizador
     // e copie os dados exactos para aqui. As tabelas (prefixo nl_) são criadas automaticamente no primeiro acesso.
     'db' => [
-        'host' => 'srv934.hstgr.io',          // normalmente "localhost" no Hostinger
+        'host' => 'localhost',          // normalmente "localhost" no Hostinger
         'port' => 3306,
-        'name' => 'u110443888_newsletter',                   // ex.: u123456789_newsletter
-        'user' => 'u110443888_unewsletter',                   // ex.: u123456789_newsletter
-        'pass' => 'Newsletter@01',
+        'name' => '',                   // ex.: u123456789_newsletter
+        'user' => '',                   // ex.: u123456789_newsletter
+        'pass' => '',
     ],
 
     // Pasta apenas do registo de erros (newsletter.log). Protegida por .htaccess.
@@ -40,7 +40,7 @@ return [
     'cron_key'      => '04f0da0004ef75a0e2d9a52cb84f37a4',    // protege o endereço do cron (api/newsletter/cron.php?key=...)
 
     // Se o site estiver atrás de Cloudflare use 'HTTP_CF_CONNECTING_IP' para obter o IP real do visitante.
-    'trusted_ip_header' => '31.97.198.100',
+    'trusted_ip_header' => '',
 
     'mail' => [
         'transport'  => 'mail',                        // 'mail' (função mail() do alojamento) ou 'smtp'
@@ -48,11 +48,11 @@ return [
         'from_name'  => 'TAX TALK',
         'reply_to'   => 'contacto@taxtalkmz.com',
         'smtp' => [
-            'host'   => 'smtp.hostinger.com',        // ex.: mail.taxtalkmz.com
+            'host'   => '',        // ex.: mail.taxtalkmz.com
             'port'   => 587,       // 587 (tls) ou 465 (ssl)
             'secure' => 'tls',     // 'tls' (STARTTLS), 'ssl' ou '' (sem cifra, não recomendado)
-            'user'   => 'newsletter@taxtalkmz.com',
-            'pass'   => 'TTNewsletter@01',
+            'user'   => '',
+            'pass'   => '',
         ],
     ],
 

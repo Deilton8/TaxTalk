@@ -164,6 +164,7 @@ Cinco páginas novas, no mesmo design e com o mesmo cabeçalho, menu e rodapé d
 | `/2-edicao/` | 36 fotografias e 11 vídeos da 2.ª edição (os 2 vídeos novos + os 9 já existentes) |
 | `/contacto/` | Formulário completo (usa o mesmo `api/contact.php` e a mesma configuração de e-mail) |
 | `/painel/` | **Painel administrativo da newsletter** (privado; veja a secção 10) |
+| `/bilhetes/` | **Bilheteira com M-Pesa** (loja pública; painel em `/bilhetes/admin`; veja `bilhetes/README.md`) |
 
 **Ficheiros novos:** `assets/css/pages.css`, `assets/js/pages.js` e `assets/media/` (`idealizadora/`, `edicao-1/`, `edicao-2/`).
 As fotografias estão em WebP (miniatura + versão `lg/` para o ecrã inteiro) e os vídeos em MP4 H.264 (540×960, `faststart`), com um *poster* WebP cada.

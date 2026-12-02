@@ -3,5 +3,10 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /painel/
+Disallow: /bilhetes/admin
+Disallow: /bilhetes/pagamento/
+Disallow: /bilhetes/pedido/
+Disallow: /bilhetes/bilhete/
+Disallow: /bilhetes/checkout
 
 Sitemap: https://taxtalkmz.com/sitemap.xml

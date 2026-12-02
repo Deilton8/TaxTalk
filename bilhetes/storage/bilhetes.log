@@ -1,0 +1,1 @@
+2026-12-02 06:46:28 erro: RuntimeException: Base de dados não configurada: preencha o grupo "db" em bilhetes/config.php. em Db.php:23

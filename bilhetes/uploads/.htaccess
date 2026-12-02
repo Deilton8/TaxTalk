@@ -1,0 +1,9 @@
+# Só imagens: nunca executar código nesta pasta.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php|phtml|phar|php[0-9]|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "all"
+  Header set Cache-Control "public, max-age=2592000"
+</IfModule>

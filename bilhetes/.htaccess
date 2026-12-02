@@ -1,0 +1,30 @@
+# TAX TALK — Bilhetes: todos os pedidos passam por index.php; app/, storage/ e config.php ficam bloqueados.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /bilhetes/
+  RewriteRule ^(app|storage)(/|$) - [F,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "^(config\.php|.*\.log|.*\.sql)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.php$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-store, private"
+  </IfModule>
+</FilesMatch>
+
+# A leitura de QR na portaria precisa da câmara (o site, por defeito, bloqueia-a).
+<IfModule mod_headers.c>
+  Header always set Permissions-Policy "accelerometer=(), camera=(self), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+</IfModule>
