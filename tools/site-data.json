@@ -1,0 +1,80 @@
+{
+  "site_url": "https://taxtalkmz.com",
+  "name": "TAX TALK",
+  "slogan": "Conhecimento que impulsiona negócios",
+  "description": "TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.",
+  "language": "pt-MZ",
+  "email": "contacto@taxtalkmz.com",
+  "telephone": "",
+  "same_as": [],
+  "address": {
+    "locality": "Maputo",
+    "country": "MZ"
+  },
+  "founder": "Neima Carmen Bearina Mondlane",
+  "topics": [
+    "Fiscalidade",
+    "Governação corporativa",
+    "Compliance",
+    "Direito dos negócios",
+    "Gestão empresarial",
+    "Segurança jurídica"
+  ],
+  "mcp_endpoint": "/mcp",
+  "pages": [
+    {
+      "slug": "index",
+      "path": "/",
+      "file": "index.html",
+      "label": "Página inicial"
+    },
+    {
+      "slug": "sobre-o-projecto",
+      "path": "/sobre-o-projecto/",
+      "file": "sobre-o-projecto/index.html",
+      "label": "Sobre o projecto"
+    },
+    {
+      "slug": "idealizadora",
+      "path": "/idealizadora/",
+      "file": "idealizadora/index.html",
+      "label": "Idealizadora"
+    },
+    {
+      "slug": "1-edicao",
+      "path": "/1-edicao/",
+      "file": "1-edicao/index.html",
+      "label": "1.ª edição"
+    },
+    {
+      "slug": "2-edicao",
+      "path": "/2-edicao/",
+      "file": "2-edicao/index.html",
+      "label": "2.ª edição"
+    },
+    {
+      "slug": "contacto",
+      "path": "/contacto/",
+      "file": "contacto/index.html",
+      "label": "Contacto"
+    },
+    {
+      "slug": "politica-de-privacidade",
+      "path": "/politica-de-privacidade/",
+      "file": "politica-de-privacidade/index.html",
+      "label": "Política de Privacidade"
+    }
+  ],
+  "extra_links": [
+    {
+      "label": "Bilheteira (venda de bilhetes dos eventos, pagamento M-Pesa)",
+      "path": "/bilhetes/",
+      "description": "Lista de eventos à venda e compra de bilhetes com M-Pesa. Conteúdo dinâmico, só em HTML."
+    },
+    {
+      "label": "Newsletter",
+      "path": "/#newsletter",
+      "description": "Formulário de subscrição da newsletter com confirmação por e-mail."
+    }
+  ]
+}

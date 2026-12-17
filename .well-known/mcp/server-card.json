@@ -1,0 +1,54 @@
+{
+  "name": "taxtalkmz-site",
+  "version": "1.0.0",
+  "title": "TAX TALK — informação do website",
+  "description": "Servidor MCP público e só de leitura do website TAX TALK: informação da organização, páginas e pesquisa de conteúdo.",
+  "serverInfo": {
+    "name": "taxtalkmz-site",
+    "title": "TAX TALK",
+    "version": "1.0.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "endpoint": "https://taxtalkmz.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://taxtalkmz.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "documentationUrl": "https://taxtalkmz.com/llms.txt",
+  "instructions": "Servidor só de leitura. Comece por get_organization_info ou list_pages; use get_page para ler uma página e search_site para pesquisar.",
+  "tools": [
+    {
+      "name": "get_organization_info",
+      "title": "Informação da organização",
+      "description": "Devolve os dados do TAX TALK: descrição, áreas temáticas, fundadora, localização e contactos."
+    },
+    {
+      "name": "list_pages",
+      "title": "Listar páginas",
+      "description": "Lista as páginas do website (título, descrição, endereço HTML e endereço Markdown)."
+    },
+    {
+      "name": "get_page",
+      "title": "Ler uma página",
+      "description": "Devolve o texto (Markdown) de uma página do website."
+    },
+    {
+      "name": "search_site",
+      "title": "Pesquisar no website",
+      "description": "Pesquisa palavras no conteúdo das páginas e devolve excertos com a ligação."
+    }
+  ]
+}

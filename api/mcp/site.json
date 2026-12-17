@@ -1,0 +1,81 @@
+{
+  "organization": {
+    "name": "TAX TALK",
+    "slogan": "Conhecimento que impulsiona negócios",
+    "description": "TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.",
+    "url": "https://taxtalkmz.com/",
+    "language": "pt-MZ",
+    "email": "contacto@taxtalkmz.com",
+    "location": "Maputo, Moçambique",
+    "founder": "Neima Carmen Bearina Mondlane",
+    "topics": [
+      "Fiscalidade",
+      "Governação corporativa",
+      "Compliance",
+      "Direito dos negócios",
+      "Gestão empresarial",
+      "Segurança jurídica"
+    ],
+    "contact_page": "https://taxtalkmz.com/contacto/",
+    "newsletter_signup": "https://taxtalkmz.com/#newsletter",
+    "ticket_shop": "https://taxtalkmz.com/bilhetes/"
+  },
+  "pages": [
+    {
+      "slug": "index",
+      "title": "TAX TALK | Fiscalidade e Governação Corporativa em Moçambique",
+      "label": "Página inicial",
+      "description": "TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.",
+      "url": "https://taxtalkmz.com/",
+      "markdown_url": "https://taxtalkmz.com/markdown/index.markdown"
+    },
+    {
+      "slug": "sobre-o-projecto",
+      "title": "Sobre o Projecto | TAX TALK, literacia fiscal e debate técnico em Moçambique",
+      "label": "Sobre o projecto",
+      "description": "Conheça o TAX TALK: iniciativa de literacia fiscal, debate técnico e capacitação em fiscalidade, governação corporativa, compliance e direito dos negócios, em Moçambique.",
+      "url": "https://taxtalkmz.com/sobre-o-projecto/",
+      "markdown_url": "https://taxtalkmz.com/markdown/sobre-o-projecto.markdown"
+    },
+    {
+      "slug": "idealizadora",
+      "title": "Neima Carmen Bearina Mondlane, idealizadora do TAX TALK | Fiscalidade em Moçambique",
+      "label": "Idealizadora",
+      "description": "Neima Carmen Bearina Mondlane, Tax Expert | Fiscalidade & Contabilidade | Mozambican Taxation | Business Developer, e idealizadora do TAX TALK. Formação, certificações, fotografias e vídeos.",
+      "url": "https://taxtalkmz.com/idealizadora/",
+      "markdown_url": "https://taxtalkmz.com/markdown/idealizadora.markdown"
+    },
+    {
+      "slug": "1-edicao",
+      "title": "1.ª edição do TAX TALK | Fotografias e vídeos",
+      "label": "1.ª edição",
+      "description": "Revisite a 1.ª edição do TAX TALK, encontro de fiscalidade e debate em Moçambique: fotografia de grupo e vídeos do evento.",
+      "url": "https://taxtalkmz.com/1-edicao/",
+      "markdown_url": "https://taxtalkmz.com/markdown/1-edicao.markdown"
+    },
+    {
+      "slug": "2-edicao",
+      "title": "2.ª edição do TAX TALK | Palco, painéis e networking",
+      "label": "2.ª edição",
+      "description": "Painéis, intervenções e networking da 2.ª edição do TAX TALK, “Conhecimento que impulsiona negócios”, em vídeo e fotografia.",
+      "url": "https://taxtalkmz.com/2-edicao/",
+      "markdown_url": "https://taxtalkmz.com/markdown/2-edicao.markdown"
+    },
+    {
+      "slug": "contacto",
+      "title": "Contacto | TAX TALK, participar, parcerias e convites",
+      "label": "Contacto",
+      "description": "Contacte o TAX TALK para participar numa edição, propor uma parceria, convidar a equipa para intervir ou pedir informações. Maputo, Moçambique.",
+      "url": "https://taxtalkmz.com/contacto/",
+      "markdown_url": "https://taxtalkmz.com/markdown/contacto.markdown"
+    },
+    {
+      "slug": "politica-de-privacidade",
+      "title": "Política de Privacidade e Aviso Legal | TAX TALK",
+      "label": "Política de Privacidade",
+      "description": "Como o TAX TALK trata os dados pessoais recolhidos no website taxtalkmz.com, o uso de cookies e o aviso legal sobre o conteúdo educativo e editorial.",
+      "url": "https://taxtalkmz.com/politica-de-privacidade/",
+      "markdown_url": "https://taxtalkmz.com/markdown/politica-de-privacidade.markdown"
+    }
+  ]
+}

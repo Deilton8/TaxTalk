@@ -1,0 +1,34 @@
+# TAX TALK
+
+> TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.
+
+TAX TALK é uma iniciativa de partilha de conhecimento, debate técnico e formação em fiscalidade, governação corporativa, compliance e direito dos negócios, idealizada por Neima Carmen Bearina Mondlane e sediada em Maputo, Moçambique. O website está em português (pt-MZ). Cada página também está disponível em Markdown: envie o cabeçalho `Accept: text/markdown` ou use o endereço `https://taxtalkmz.com/markdown/<página>.markdown`.
+
+## Páginas principais
+
+- [Página inicial](https://taxtalkmz.com/): TAX TALK: conferências, debates, podcasts e formação em fiscalidade, governação corporativa, compliance e direito dos negócios. Maputo, Moçambique.
+- [Sobre o projecto](https://taxtalkmz.com/sobre-o-projecto/): Conheça o TAX TALK: iniciativa de literacia fiscal, debate técnico e capacitação em fiscalidade, governação corporativa, compliance e direito dos negócios, em Moçambique.
+- [Idealizadora](https://taxtalkmz.com/idealizadora/): Neima Carmen Bearina Mondlane, Tax Expert | Fiscalidade & Contabilidade | Mozambican Taxation | Business Developer, e idealizadora do TAX TALK. Formação, certificações, fotografias e vídeos.
+- [1.ª edição](https://taxtalkmz.com/1-edicao/): Revisite a 1.ª edição do TAX TALK, encontro de fiscalidade e debate em Moçambique: fotografia de grupo e vídeos do evento.
+- [2.ª edição](https://taxtalkmz.com/2-edicao/): Painéis, intervenções e networking da 2.ª edição do TAX TALK, “Conhecimento que impulsiona negócios”, em vídeo e fotografia.
+- [Contacto](https://taxtalkmz.com/contacto/): Contacte o TAX TALK para participar numa edição, propor uma parceria, convidar a equipa para intervir ou pedir informações. Maputo, Moçambique.
+
+## Informação legal
+
+- [Política de Privacidade](https://taxtalkmz.com/politica-de-privacidade/): Como o TAX TALK trata os dados pessoais recolhidos no website taxtalkmz.com, o uso de cookies e o aviso legal sobre o conteúdo educativo e editorial.
+
+## Serviços e ligações úteis
+
+- [Bilheteira (venda de bilhetes dos eventos, pagamento M-Pesa)](https://taxtalkmz.com/bilhetes/): Lista de eventos à venda e compra de bilhetes com M-Pesa. Conteúdo dinâmico, só em HTML.
+- [Newsletter](https://taxtalkmz.com/#newsletter): Formulário de subscrição da newsletter com confirmação por e-mail.
+
+## Para agentes de IA
+
+- [Servidor MCP (só leitura)](https://taxtalkmz.com/mcp): ferramentas para obter informação da organização, listar e ler páginas e pesquisar no site.
+- [Cartão do servidor MCP](https://taxtalkmz.com/.well-known/mcp/server-card.json): descrição do servidor MCP.
+- [Conteúdo completo em texto](https://taxtalkmz.com/llms-full.txt): todas as páginas num só ficheiro.
+
+## Contacto
+
+- E-mail: contacto@taxtalkmz.com
+- Localização: Maputo, Moçambique

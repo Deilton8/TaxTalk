@@ -31,6 +31,17 @@ ErrorDocument 404 /404.html
   RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?] [NC]
   RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NE]
 
+  # ---------- Agentes de IA ----------
+  # Markdown para quem o pede ("Accept: text/markdown"): devolve markdown/<página>.markdown
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ markdown/index.markdown [L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(sobre-o-projecto|idealizadora|1-edicao|2-edicao|contacto|politica-de-privacidade)/?$ markdown/$1.markdown [L]
+  # Servidor MCP (só leitura) em /mcp
+  RewriteRule ^mcp/?$ api/mcp.php [L]
+
   # Bloquear ficheiros e pastas ocultas (excepto /.well-known/)
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
 </IfModule>
@@ -44,6 +55,7 @@ ErrorDocument 404 /404.html
   AddType font/woff2 .woff2
   AddType application/manifest+json .webmanifest
   AddType video/mp4 .mp4
+  AddType text/markdown .markdown
 </IfModule>
 
 # ---------- Compressão ----------
@@ -79,8 +91,26 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   # HTML sempre revalidado (alterações aparecem logo); CSS/JS/fontes imutáveis (versionados com ?v=)
-  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+  <FilesMatch "\.(html|xml|txt|webmanifest|markdown)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Negociação de conteúdo (HTML / Markdown conforme o cabeçalho Accept): caches têm de respeitar o Vary.
+  <FilesMatch "\.(html|markdown)$">
+    Header merge Vary Accept
+  </FilesMatch>
+
+  # RFC 8288: recursos para agentes anunciados em todas as páginas HTML.
+  <FilesMatch "\.html$">
+    Header set Link "<https://taxtalkmz.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://taxtalkmz.com/.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\", <https://taxtalkmz.com/llms-full.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"llms-full\""
+  </FilesMatch>
+
+  # Conteúdo público para agentes: pode ser lido por scripts de outros sítios.
+  <FilesMatch "^(llms\.txt|llms-full\.txt|server-card\.json)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  <FilesMatch "\.markdown$">
+    Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
   <FilesMatch "\.(css|js|woff|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"

@@ -1,5 +1,6 @@
 # TAX TALK — https://taxtalkmz.com
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 Disallow: /painel/

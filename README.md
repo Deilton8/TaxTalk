@@ -322,3 +322,42 @@ A política de privacidade foi actualizada (recolha para a newsletter, dupla con
 ### Nota de transparência
 
 Este módulo foi escrito e revisto sem acesso a um servidor PHP/MySQL durante o desenvolvimento (a parte do site — formulário, estilos e JavaScript — foi testada no navegador; o PHP passou verificação estática de sintaxe e coerência, e as consultas SQL foram revistas para MySQL/MariaDB). **Faça os testes do Passo 9 antes de anunciar a newsletter.**
+
+
+---
+
+## 11. Preparação para agentes de IA
+
+| Requisito | O que foi feito | Onde |
+|---|---|---|
+| Ferramentas WebMCP no navegador | `navigator.modelContext.registerTool()` no carregamento de cada página (`get_organization_info`, `list_pages`, `get_page_content`, `open_page`); o formulário da newsletter está anotado com `toolname`/`tooldescription` (`subscribe_newsletter`) | `assets/js/webmcp.js`, formulário `#nl-form` |
+| MCP Server Card | Publicado com nome, versão, endpoint (`https://taxtalkmz.com/mcp`) e capacidades | `/.well-known/mcp/server-card.json` |
+| Servidor MCP (só leitura) | JSON-RPC 2.0 sobre HTTP: `initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `ping` | `api/mcp.php` (rota `/mcp` no `.htaccess`) |
+| `llms.txt` | Resumo do site e ligações às páginas (+ `llms-full.txt` com todo o texto) | `/llms.txt`, `/llms-full.txt` |
+| Markdown a pedido | Com `Accept: text/markdown` as páginas respondem em Markdown (`Content-Type: text/markdown`, `Vary: Accept`); também em `/markdown/<página>.markdown` | `.htaccess`, pasta `markdown/` |
+| Cabeçalho `Link` (RFC 8288) | Todas as páginas HTML anunciam `llms.txt` (`describedby`) e o cartão MCP (`service-desc`); `<link rel="alternate" type="text/markdown">` em cada página | `.htaccess`, `<head>` |
+| Content Signals | `Content-Signal: search=yes, ai-input=yes, ai-train=no` | `robots.txt` |
+| `sameAs` e telefone (schema) | Preparados: preencha `telephone` e `same_as` em `tools/site-data.json` e execute o gerador | `tools/site-data.json` |
+
+### Manter tudo actualizado
+
+Os ficheiros `markdown/`, `llms*.txt`, `api/mcp/site.json`, `.well-known/mcp/server-card.json` e `assets/js/webmcp.js` são **gerados** a partir das páginas HTML. Sempre que alterar o texto das páginas, ou quando preencher o telefone e as redes sociais:
+
+```
+pip install beautifulsoup4 markdownify
+python3 tools/build-agent-files.py
+```
+
+e envie para o alojamento os ficheiros alterados. (A pasta `tools/` não é pública.)
+
+### Testar
+
+```
+curl -s -D- -o /dev/null https://taxtalkmz.com/ | grep -i -E "^(link|vary)"
+curl -s -H "Accept: text/markdown" -D- https://taxtalkmz.com/ | head -20      # Content-Type: text/markdown
+curl -s https://taxtalkmz.com/llms.txt | head
+curl -s https://taxtalkmz.com/.well-known/mcp/server-card.json
+curl -s https://taxtalkmz.com/mcp -H "Content-Type: application/json" -H "Accept: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+

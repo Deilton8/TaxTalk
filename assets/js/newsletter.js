@@ -44,13 +44,19 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (busy) return;
+    // WebMCP (API declarativa): quando é um agente a submeter, devolve-lhe o resultado.
+    var agentDone = null;
+    if (ev.agentInvoked && typeof ev.respondWith === 'function') {
+      ev.respondWith(new Promise(function (resolve) { agentDone = resolve; }));
+    }
+    function finish(msg) { if (agentDone) { agentDone(msg); agentDone = null; } }
     setStatus('');
     var errors = validate(), first = null;
     fields.forEach(function (n) {
       err(n, errors[n] || '');
       if (errors[n] && !first) first = form.elements[n];
     });
-    if (first) { first.focus(); return; }
+    if (first) { first.focus(); finish('Erro: ' + Object.keys(errors).map(function (k) { return errors[k]; }).join(' ')); return; }
 
     var payload = {
       nome: form.elements.nome.value.trim(),
@@ -79,6 +85,7 @@
         t0 = Date.now();
         var h = $('.nl-ok h3', form);
         if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+        finish('Pedido enviado. Foi enviado um e-mail de confirmação para ' + payload.email + '; a subscrição só fica activa depois de o utilizador clicar na ligação.');
         return;
       }
       var f = res.body && res.body.fields, f1 = null;
@@ -87,9 +94,11 @@
         if (f1) f1.focus();
       }
       if (!f1) setStatus((res.body && res.body.error) || msgs.net);
+      finish('Erro: ' + ((res.body && res.body.error) || msgs.net));
     }).catch(function () {
       setBusy(false);
       setStatus(msgs.net);
+      finish('Erro: ' + msgs.net);
     });
   });
 
