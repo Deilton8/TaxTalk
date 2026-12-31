@@ -14,12 +14,6 @@ Uma iniciativa dedicada à partilha de conhecimento técnico, debate qualificado
 
 [Explorar Formatos](https://taxtalkmz.com/#formatos)  [Sobre o Projecto](https://taxtalkmz.com/#sobre)
 
-Fiscalidade • Governação
-
-Compliance & Direito dos Negócios
-
-Núcleo Temático Diálogo Técnico & Decisão Empresarial
-
 Fiscalidade  Governação Corporativa  Compliance  Direito dos Negócios  Gestão Empresarial  Segurança Jurídica
 
 Sobre o Projecto

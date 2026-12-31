@@ -13,3 +13,12 @@ footer a,footer button{display:inline-flex;align-items:center;min-height:44px}
 .pg-crumb a,.pg-link{display:inline-flex;align-items:center;min-height:32px}
 }
 @media (max-width:1023px){footer[class]{padding-bottom:5.5rem}}
+
+/* ===== Hero centrado (sem cartão de imagens) ===== */
+.tt-hero-c{display:flex;align-items:center;justify-content:center;min-height:clamp(28rem,calc(100vh - 10.5rem),46rem);min-height:clamp(28rem,calc(100svh - 10.5rem),46rem);padding:3.5rem 0 4.5rem}
+.tt-hero-c:before{left:50%;right:auto;width:min(100vw,1000px);transform:translateX(-50%);background:radial-gradient(ellipse at 50% 24%,rgba(201,149,80,.12),transparent 64%)}
+.tt-hero-in{width:100%;max-width:60rem;margin:0 auto;padding:0 1.25rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6rem}
+.tt-hero-c h1{margin:0;font-size:clamp(2rem,5.6vw,4.4rem);line-height:1.1;text-wrap:balance}
+.tt-hero-lead{max-width:42rem;margin:0 auto}
+.tt-hero-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;padding-top:.4rem}
+@media(min-width:768px){.tt-hero-c{padding:5rem 0 6rem}.tt-hero-in{gap:2rem}}

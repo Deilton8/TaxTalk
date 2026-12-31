@@ -26,9 +26,9 @@ return [
     'db' => [
         'host' => 'localhost',          // normalmente "localhost" no Hostinger
         'port' => 3306,
-        'name' => '',                   // ex.: u123456789_newsletter
-        'user' => '',                   // ex.: u123456789_newsletter
-        'pass' => '',
+        'name' => 'u110443888_newsletter',                   // ex.: u123456789_newsletter
+        'user' => 'u110443888_unewsletter',                   // ex.: u123456789_newsletter
+        'pass' => 'Newsletter@01',
     ],
 
     // Pasta apenas do registo de erros (newsletter.log). Protegida por .htaccess.

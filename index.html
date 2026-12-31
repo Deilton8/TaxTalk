@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+<script src="assets/js/preload-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TAX TALK | Fiscalidade e Governação Corporativa em Moçambique</title>
     <meta name="description"
@@ -45,11 +46,12 @@
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="preload" href="assets/fonts/montserrat-latin-var.woff" as="font" type="font/woff" crossorigin>
-    <link rel="preload" as="image" href="assets/images/IMG_0139.webp" type="image/webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="assets/css/styles.css?v=3ee066b7">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6224d2d8">
 <link rel="stylesheet" href="assets/css/newsletter.css?v=1">
+<link rel="stylesheet" href="assets/css/preloader.css?v=1">
+<script src="assets/js/preloader.js?v=1" defer></script>
     <link id="gf" rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" media="print">
     <noscript>
@@ -166,6 +168,19 @@
 </head>
 
 <body class="bg-taxBg text-taxNavy font-sans antialiased selection:bg-taxGold selection:text-white tt-fh">
+<div class="tt-preloader" id="tt-preloader" role="status" aria-live="polite">
+<span class="tt-sr">Bem-vindo ao Tax Talk. A carregar o website.</span>
+<i class="tt-pl-c tt-pl-c1" aria-hidden="true"></i><i class="tt-pl-c tt-pl-c2" aria-hidden="true"></i><i class="tt-pl-c tt-pl-c3" aria-hidden="true"></i><i class="tt-pl-c tt-pl-c4" aria-hidden="true"></i>
+<div class="tt-pl-stage" aria-hidden="true">
+<svg class="tt-pl-bars" viewBox="0 0 27 32" focusable="false"><defs><linearGradient id="ttpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C46A"/><stop offset="1" stop-color="#B8832F"/></linearGradient></defs><path fill="url(#ttpg)" d="M0 14L7 10V32H0Z"/><path fill="url(#ttpg)" d="M10 4H17V32H10Z"/><path fill="url(#ttpg)" d="M20 0H27V32H20Z"/></svg>
+<p class="tt-pl-eyebrow"><span>Bem-vindo ao</span></p>
+<h2 class="tt-pl-title"><span class="tt-pl-m"><span class="tt-pl-w">Tax</span></span> <span class="tt-pl-m"><span class="tt-pl-w tt-pl-gold">Talk</span></span></h2>
+<span class="tt-pl-rule"></span>
+<p class="tt-pl-tag">Conhecimento que impulsiona negócios</p>
+</div>
+<div class="tt-pl-prog" aria-hidden="true"><i></i></div>
+</div>
+
     <a href="#conteudo" class="tt-skip">Saltar para o conteúdo</a>
     <header
         class="fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
@@ -232,32 +247,27 @@
         </nav>
     </div>
     <main id="conteudo" tabindex="-1">
-        <section id="inicio" class="tt-hero relative pt-10 pb-20 md:py-24 overflow-hidden" aria-labelledby="hero-title">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                    <div class="lg:col-span-7 space-y-7">
-                        <div
+        <section id="inicio" class="tt-hero tt-hero-c relative overflow-hidden" aria-labelledby="hero-title">
+            <div class="tt-hero-in">
+                <div
                             class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm text-xs font-semibold text-taxNavy">
                             <span class="w-2 h-2 rounded-full bg-taxGold animate-pulse" aria-hidden="true"></span>
                             Plataforma de Conhecimento Empresarial
                         </div>
-                        <div class="relative">
-                            <h1 id="hero-title"
-                                class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-taxNavy leading-[1.12] uppercase">
+                <h1 id="hero-title" class="font-extrabold tracking-tight text-taxNavy uppercase">
                                 <span class="tt-w"><i class="w1">Conhecimento</i></span> <span class="tt-w"><i
                                         class="w2">que</i></span> <span class="tt-gold text-taxGoldHover"><span
                                         class="tt-w"><i class="w3">impulsiona</i></span></span> <span class="tt-w"><i
                                         class="w4">negócios</i></span>
                             </h1>
-                        </div>
-                        <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed font-normal">
+                <p class="tt-hero-lead text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
                             Uma iniciativa dedicada à partilha de conhecimento técnico, debate qualificado e
                             desenvolvimento de competências, aproximando profissionais, empresas, instituições e
                             academia através da <strong class="font-semibold text-taxNavy">fiscalidade</strong>, <strong
                                 class="font-semibold text-taxNavy">governação corporativa</strong> e <strong
                                 class="font-semibold text-taxNavy">direito dos negócios</strong>.
                         </p>
-                        <div class="pt-2 flex flex-wrap items-center gap-4">
+                <div class="tt-hero-cta">
                             <a href="#formatos" data-magnetic
                                 class="inline-flex items-center gap-3 bg-taxNavy hover:bg-taxNavyLight text-white px-7 py-4 rounded-full font-semibold text-sm transition-all duration-200 shadow-lg shadow-taxNavy/15 hover:shadow-xl transform hover:-translate-y-0.5">
                                 Explorar Formatos
@@ -271,82 +281,6 @@
                                 class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-300 text-taxNavy px-7 py-4 rounded-full font-semibold text-sm transition shadow-sm">Sobre
                                 o Projecto</a>
                         </div>
-                    </div>
-                    <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
-                        <div
-                            class="tt-in tt-in-1 absolute -top-5 left-2 sm:left-6 z-20 bg-white/95 backdrop-blur-md border border-slate-200/90 p-4 rounded-2xl shadow-xl flex items-center gap-3.5">
-                            <div
-                                class="w-11 h-11 rounded-xl bg-taxNavy text-taxGold flex items-center justify-center text-xl shrink-0">
-                                <svg class="ic" aria-hidden="true" focusable="false">
-                                    <use href="#i-scales"></use>
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-taxNavy tracking-tight">Fiscalidade • Governação</p>
-                                <p class="text-xs text-slate-600 font-medium">Compliance &amp; Direito dos Negócios</p>
-                            </div>
-                        </div>
-                        <div
-                            class="tt-in tt-in-2 tt-tilt relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-taxNavy">
-                            <div class="tt-ss absolute inset-0" role="group" aria-roledescription="galeria"
-                                aria-label="Fotografias da 2.ª edição do TAX TALK">
-                                <img src="assets/images/IMG_0139.webp"
-                                    alt="Dois oradores sentados no palco da 2.ª edição do TAX TALK, diante do painel da marca"
-                                    width="667" height="1000" decoding="async" fetchpriority="high" class="on"
-                                    data-lb-group="hero" data-full="assets/images/lg/IMG_0139.webp"
-                                    data-cap="Dois oradores sentados no palco da 2.ª edição do TAX TALK, diante do painel da marca"><img
-                                    src="assets/images/IMG_0211.webp"
-                                    alt="Oradora sentada no palco a intervir, diante do painel «TAX TALK 2.ª edição»"
-                                    width="668" height="1000" decoding="async" loading="lazy" data-lb-group="hero"
-                                    data-full="assets/images/lg/IMG_0211.webp"
-                                    data-cap="Oradora sentada no palco a intervir, diante do painel «TAX TALK 2.ª edição»"
-                                    aria-hidden="true"><img src="assets/images/IMG_0100.webp"
-                                    alt="Três participantes a posar com crachás à frente do painel do TAX TALK"
-                                    width="667" height="1000" decoding="async" loading="lazy" data-lb-group="hero"
-                                    data-full="assets/images/lg/IMG_0100.webp"
-                                    data-cap="Três participantes a posar com crachás à frente do painel do TAX TALK"
-                                    aria-hidden="true"><img src="assets/images/IMG_0112.webp"
-                                    alt="Trio de participantes a posar à frente do painel «Bem-vindos» do TAX TALK"
-                                    width="667" height="1000" decoding="async" loading="lazy" data-lb-group="hero"
-                                    data-full="assets/images/lg/IMG_0112.webp"
-                                    data-cap="Trio de participantes a posar à frente do painel «Bem-vindos» do TAX TALK"
-                                    aria-hidden="true"><img src="assets/images/IMG_0326.webp"
-                                    alt="Duas participantes lado a lado à frente do painel «Bem-vindos» do TAX TALK"
-                                    width="667" height="1000" decoding="async" loading="lazy" data-lb-group="hero"
-                                    data-full="assets/images/lg/IMG_0326.webp"
-                                    data-cap="Duas participantes lado a lado à frente do painel «Bem-vindos» do TAX TALK"
-                                    aria-hidden="true"><img src="assets/images/IMG_0134.webp"
-                                    alt="Grupo de participantes lado a lado à frente do painel «Bem-vindos» do TAX TALK"
-                                    width="667" height="1000" decoding="async" loading="lazy" data-lb-group="hero"
-                                    data-full="assets/images/lg/IMG_0134.webp"
-                                    data-cap="Grupo de participantes lado a lado à frente do painel «Bem-vindos» do TAX TALK"
-                                    aria-hidden="true">
-                                <button type="button" class="tt-ss-open" data-lb-open="hero"
-                                    data-lb-start="assets/images/lg/IMG_0139.webp"
-                                    aria-label="Ampliar fotografia"></button>
-                                <div class="tt-dots" role="group" aria-label="Escolher fotografia"></div>
-                            </div>
-                            <div
-                                class="absolute inset-0 bg-gradient-to-t from-taxNavy via-taxNavy/20 to-transparent pointer-events-none">
-                            </div>
-                            <div
-                                class="absolute bottom-5 left-5 right-5 bg-taxNavy/95 backdrop-blur-md text-white p-4 rounded-2xl border border-taxGold/30 shadow-lg pointer-events-none">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <span
-                                            class="text-xs uppercase tracking-[0.18em] text-taxGold font-bold block">Núcleo
-                                            Temático</span>
-                                        <span class="text-xs sm:text-sm font-semibold text-white">Diálogo Técnico &amp;
-                                            Decisão Empresarial</span>
-                                    </div>
-                                    <svg class="ic text-2xl text-taxGold" aria-hidden="true" focusable="false">
-                                        <use href="#i-buildings"></use>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
         <section class="py-6 border-y border-slate-200/90 bg-white overflow-hidden" aria-label="Áreas temáticas">

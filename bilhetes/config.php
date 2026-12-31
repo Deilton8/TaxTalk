@@ -18,9 +18,9 @@ return [
     'db' => [
         'host' => 'localhost',
         'port' => 3306,
-        'name' => '',
-        'user' => '',
-        'pass' => '',
+        'name' => 'u110443888_bilhetes',
+        'user' => 'u110443888_ubilhetes',
+        'pass' => 'TTBilhetes01',
     ],
 
     // Chaves secretas (geradas automaticamente; guarde uma cópia).

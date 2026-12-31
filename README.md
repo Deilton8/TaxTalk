@@ -361,3 +361,14 @@ curl -s https://taxtalkmz.com/mcp -H "Content-Type: application/json" -H "Accept
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
+
+
+---
+
+## 12. Ecrã de boas-vindas (preloader) e hero
+
+- **Preloader «Bem-vindo ao Tax Talk»:** aparece **uma vez por sessão** (não repete ao navegar nem ao voltar à página inicial), não aparece em navegação automatizada e respeita «reduzir movimento» (nesse caso só há um desvanecimento suave). Espera pelo carregamento da página (mínimo ~2,5 s, máximo 7 s) e termina com a cortina a subir; a animação do hero arranca nesse momento.
+  Ficheiros: `assets/css/preloader.css`, `assets/js/preload-init.js` (decide se aparece), `assets/js/preloader.js` (sequência), e o bloco `<div id="tt-preloader">` logo a seguir a `<body>` de cada página.
+- **Textos e tempos:** o texto está no bloco `tt-preloader` do HTML; os tempos mínimos estão no topo de `preloader.js` (`MIN`, `MAX`).
+- **Desactivar:** retire a linha `<script src="…/preload-init.js">` das páginas (sem ela o ecrã nunca aparece).
+- **Hero:** a página inicial tem agora o texto centrado, sem o cartão de imagens (estilos `.tt-hero-c` no fim de `assets/css/styles.css`).
